@@ -12,8 +12,44 @@
 
 2. Clone InstUI or download the [latest release](https://github.com/githubcatw/InstUI/releases/latest) and extract it.
 
-3. Open the `InstUI\Resources` folder and edit the following:
+3. Open the `InstUI\Resources` folder and replace:
 
-   - **nslsetup.exe**: replace with your installer
+   - `nslsetup.exe` with your installer
 
-   - **License.txt**: replace with your software's license
+   - `License.txt` with your software's license
+
+4. Open `InstUI.sln` with Visual Studio.
+
+5. Open `Config.cs` and change the values of:
+
+  - `instType` to the installer type
+
+  - `productName` to your product's name
+
+  - `companyName` to your company's name
+
+  - `background` to the background color (HTML hex color codes can be used with `ColorTranslator.FromHtml("your hex code")`)
+
+6. Double-click on Properties in the Solution Explorer.
+
+7. Click `Assembly Information` and edit **Title, Description, Copyright, Company, and Product**
+
+8. Close the Assembly Information window.
+
+9. Click Browse next to the Icon field.
+
+10. Select your icon. **This will be the program's icon. 64x64 works best.**
+
+11. Open `Welcome.cs`.
+
+12. In the Properties, change `Icon` to the same icon as the program. **Do not change anything else!**
+
+13. Repeat steps 11 and 12 for `License.cs`, `Install.cs`, and `Complete.cs`.
+
+14. Click on the `Debug` dropdown in the toolbar and set it to `Release`.
+
+15. Click `Start`.
+
+**Congratulations! You've created an InstUI-based installer!**
+
+_P.S. I tried to make it as user-friendly as possible, but it's still a 15-step process._
